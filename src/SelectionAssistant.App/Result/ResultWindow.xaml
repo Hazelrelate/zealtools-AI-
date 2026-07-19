@@ -1,0 +1,142 @@
+<Window x:Class="SelectionAssistant.App.Result.ResultWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        Title="划词助手结果"
+        Width="420"
+        Height="520"
+        MinWidth="360"
+        MinHeight="300"
+        Background="{DynamicResource ToolbarBackgroundBrush}"
+        Foreground="{DynamicResource ToolbarForegroundBrush}"
+        Topmost="{Binding IsPinned}"
+        WindowStartupLocation="CenterScreen"
+        automation:AutomationProperties.AutomationId="ResultWindow">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="{Binding SkillName}"
+                           FontWeight="SemiBold"
+                           FontSize="16"
+                           automation:AutomationProperties.AutomationId="SkillTitle" />
+                <TextBlock Text="{Binding CurrentModelTitle}"
+                           Foreground="{DynamicResource ToolbarForegroundBrush}"
+                           TextTrimming="CharacterEllipsis"
+                           automation:AutomationProperties.AutomationId="ModelTitle" />
+            </StackPanel>
+            <ComboBox Grid.Column="1"
+                      Width="112"
+                      Margin="6,0"
+                      ItemsSource="{Binding Providers}"
+                      SelectedItem="{Binding SelectedProvider}"
+                      DisplayMemberPath="DisplayName"
+                      automation:AutomationProperties.AutomationId="ModelSelector" />
+            <Button Grid.Column="2"
+                    MinWidth="52"
+                    Margin="2,0"
+                    Content="置顶"
+                    Command="{Binding TogglePinCommand}"
+                    automation:AutomationProperties.AutomationId="PinButton"
+                    automation:AutomationProperties.ItemStatus="{Binding IsPinned}" />
+            <Button Grid.Column="3"
+                    MinWidth="36"
+                    Margin="2,0,0,0"
+                    Content="关闭"
+                    Command="{Binding RequestCloseCommand}"
+                    automation:AutomationProperties.AutomationId="CloseButton" />
+        </Grid>
+
+        <Expander Grid.Row="1"
+                  Margin="0,0,0,8"
+                  Header="原始选区"
+                  IsExpanded="{Binding IsSelectionExpanded}"
+                  automation:AutomationProperties.AutomationId="SelectionExpander">
+            <Border Margin="0,4,0,0"
+                    Padding="8"
+                    Background="{DynamicResource ToolbarHoverBrush}"
+                    CornerRadius="6">
+                <TextBlock Text="{Binding SelectionText}"
+                           TextWrapping="Wrap"
+                           MaxHeight="96" />
+            </Border>
+        </Expander>
+
+        <TextBox Grid.Row="2"
+                 Text="{Binding OutputText, Mode=OneWay}"
+                 Background="{DynamicResource ToolbarBackgroundBrush}"
+                 Foreground="{DynamicResource ToolbarForegroundBrush}"
+                 IsReadOnly="True"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto"
+                 Padding="8"
+                 automation:AutomationProperties.AutomationId="ResultOutput" />
+
+        <StackPanel Grid.Row="3" Margin="0,6">
+            <TextBlock Text="{Binding ErrorText}"
+                       Foreground="{DynamicResource ToolbarForegroundBrush}"
+                       TextWrapping="Wrap"
+                       automation:AutomationProperties.AutomationId="ErrorText" />
+            <TextBlock Text="{Binding OperationStatus}"
+                       Foreground="{DynamicResource ToolbarForegroundBrush}"
+                       TextWrapping="Wrap"
+                       automation:AutomationProperties.AutomationId="OperationStatus" />
+            <TextBlock Text="{Binding StateText}"
+                       Foreground="{DynamicResource ToolbarForegroundBrush}"
+                       automation:AutomationProperties.AutomationId="SessionState" />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="4" Margin="0,0,0,8">
+            <Button Content="停止" Command="{Binding StopCommand}" Margin="0,0,6,4"
+                    automation:AutomationProperties.AutomationId="StopButton" />
+            <Button Content="复制" Command="{Binding CopyCommand}" Margin="0,0,6,4"
+                    automation:AutomationProperties.AutomationId="CopyButton" />
+            <Button Content="替换" Command="{Binding ReplaceCommand}" Margin="0,0,6,4"
+                    automation:AutomationProperties.AutomationId="ReplaceButton" />
+            <Button Content="插入" Command="{Binding InsertCommand}" Margin="0,0,6,4"
+                    automation:AutomationProperties.AutomationId="InsertButton" />
+            <Button Content="重新生成" Command="{Binding RegenerateCommand}" Margin="0,0,6,4"
+                    automation:AutomationProperties.AutomationId="RegenerateButton" />
+        </WrapPanel>
+
+        <Grid Grid.Row="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="FollowUpInput"
+                     Grid.Column="0"
+                     MinHeight="54"
+                     MaxHeight="110"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     Background="{DynamicResource ToolbarBackgroundBrush}"
+                     Foreground="{DynamicResource ToolbarForegroundBrush}"
+                     Text="{Binding FollowUpQuestion, UpdateSourceTrigger=PropertyChanged}"
+                     PreviewKeyDown="OnFollowUpPreviewKeyDown"
+                     automation:AutomationProperties.AutomationId="FollowUpInput" />
+            <Button Grid.Column="1"
+                    Width="64"
+                    Margin="8,0,0,0"
+                    Content="发送"
+                    Command="{Binding SendFollowUpCommand}"
+                    automation:AutomationProperties.AutomationId="SendFollowUpButton" />
+        </Grid>
+    </Grid>
+</Window>

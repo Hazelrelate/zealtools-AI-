@@ -1,0 +1,68 @@
+<Window x:Class="SelectionAssistant.App.Toolbar.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        Title="选择工具栏"
+        automation:AutomationProperties.AutomationId="SelectionToolbarWindow"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Width="40"
+        Height="40"
+        MinWidth="0"
+        MinHeight="0"
+        SizeToContent="Manual"
+        Topmost="True"
+        Focusable="False">
+    <Border x:Name="ToolbarChrome"
+            Background="{DynamicResource ToolbarBackgroundBrush}"
+            BorderBrush="{DynamicResource ToolbarAccentBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="18"
+            Padding="2">
+        <Button x:Name="IndicatorButton"
+                Width="34"
+                Height="34"
+                Padding="0"
+                Background="{DynamicResource ToolbarAccentSoftBrush}"
+                Foreground="{DynamicResource ToolbarAccentBrush}"
+                BorderThickness="0"
+                Cursor="Hand"
+                Focusable="False"
+                ToolTip="AI 划词助手"
+                automation:AutomationProperties.Name="AI 划词助手"
+                automation:AutomationProperties.AutomationId="SelectionIndicatorButton"
+                MouseEnter="OnIndicatorMouseEnter"
+                MouseLeave="OnIndicatorMouseLeave"
+                Click="OnIndicatorClick">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="IndicatorBackground"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="15">
+                        <TextBlock Text="✦"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="IndicatorBackground"
+                                    Property="Background"
+                                    Value="{DynamicResource ToolbarAccentHoverBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="IndicatorBackground"
+                                    Property="Opacity"
+                                    Value="0.75" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    </Border>
+</Window>

@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="ToolbarBackgroundColor">#F7FFFFFF</Color>
+    <Color x:Key="ToolbarBorderColor">#24000000</Color>
+    <Color x:Key="ToolbarForegroundColor">#FF202124</Color>
+    <Color x:Key="ToolbarHoverColor">#FFF0F2F5</Color>
+    <Color x:Key="ToolbarPressedColor">#FFE4E8EE</Color>
+    <Color x:Key="ToolbarAccentColor">#FF0F9D91</Color>
+    <Color x:Key="ToolbarAccentSoftColor">#1F0F9D91</Color>
+    <Color x:Key="ToolbarAccentHoverColor">#330F9D91</Color>
+    <Color x:Key="ToolbarAccentBorderColor">#990F9D91</Color>
+
+    <SolidColorBrush x:Key="ToolbarBackgroundBrush" Color="{StaticResource ToolbarBackgroundColor}" />
+    <SolidColorBrush x:Key="ToolbarBorderBrush" Color="{StaticResource ToolbarBorderColor}" />
+    <SolidColorBrush x:Key="ToolbarForegroundBrush" Color="{StaticResource ToolbarForegroundColor}" />
+    <SolidColorBrush x:Key="ToolbarHoverBrush" Color="{StaticResource ToolbarHoverColor}" />
+    <SolidColorBrush x:Key="ToolbarPressedBrush" Color="{StaticResource ToolbarPressedColor}" />
+    <SolidColorBrush x:Key="ToolbarAccentBrush" Color="{StaticResource ToolbarAccentColor}" />
+    <SolidColorBrush x:Key="ToolbarAccentSoftBrush" Color="{StaticResource ToolbarAccentSoftColor}" />
+    <SolidColorBrush x:Key="ToolbarAccentHoverBrush" Color="{StaticResource ToolbarAccentHoverColor}" />
+    <SolidColorBrush x:Key="ToolbarAccentBorderBrush" Color="{StaticResource ToolbarAccentBorderColor}" />
+</ResourceDictionary>
