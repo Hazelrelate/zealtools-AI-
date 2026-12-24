@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Crisp toolbar entrance animation */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 110ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Markdown & highlight.js prose styles */
+.zt-markdown {
+  font-size: 13.5px;
+  line-height: 1.68;
+  word-break: break-word;
+}
+
+.zt-markdown p {
+  margin: 0.45em 0;
+}
+
+.zt-markdown p:first-child {
+  margin-top: 0;
+}
+
+.zt-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.zt-markdown h1,
+.zt-markdown h2,
+.zt-markdown h3 {
+  font-weight: 600;
+  margin-top: 0.9em;
+  margin-bottom: 0.4em;
+  line-height: 1.35;
+}
+
+.zt-markdown h1 {
+  font-size: 1.15em;
+}
+.zt-markdown h2 {
+  font-size: 1.07em;
+}
+.zt-markdown h3 {
+  font-size: 1em;
+}
+
+.zt-markdown ul,
+.zt-markdown ol {
+  margin: 0.45em 0;
+  padding-left: 1.35em;
+}
+
+.zt-markdown ul {
+  list-style-type: disc;
+}
+
+.zt-markdown ol {
+  list-style-type: decimal;
+}
+
+.zt-markdown li {
+  margin: 0.2em 0;
+}
+
+.zt-markdown blockquote {
+  margin: 0.6em 0;
+  padding: 0.35em 0.8em;
+  border-left: 3px solid #10b996;
+  background: rgba(16, 185, 150, 0.08);
+  border-radius: 0 6px 6px 0;
+}
+
+.zt-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.65em 0;
+  font-size: 12.5px;
+}
+
+.zt-markdown th,
+.zt-markdown td {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.zt-markdown th {
+  background: rgba(148, 163, 184, 0.12);
+  font-weight: 600;
+}
+
+.zt-markdown :not(pre) > code {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.07);
+  color: #0f766e;
+}
+
+.dark .zt-markdown :not(pre) > code {
+  background: rgba(255, 255, 255, 0.09);
+  color: #5eead4;
+}
+
+/* Syntax highlight tokens */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: #c084fc;
+}
+
+.hljs-string,
+.hljs-attr {
+  color: #34d399;
+}
+
+.hljs-number,
+.hljs-literal {
+  color: #fbbf24;
+}
+
+.hljs-comment {
+  color: #64748b;
+  font-style: italic;
+}
+
+.hljs-title,
+.hljs-function {
+  color: #38bdf8;
+}

@@ -1,4 +1,13 @@
-.superpowers/
-work/
-**/bin/
-**/obj/
+node_modules/
+dist/
+src-tauri/target/
+data/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.exe
+*.dll
+.env
+.env.*
+.DS_Store
